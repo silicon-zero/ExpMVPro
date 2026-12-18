@@ -1,0 +1,80 @@
+{
+  "$comment": "ExpMVPro v2.3 2D 空间锚点契约：在 2D 可行走多边形与透视缩放曲线基础上，新增目标导向路径 (paths) 与物理交互点 (interaction_sockets)",
+  "scene_id": "bg_night_hall",
+  "image_path": "assets/bg/bg_night_hall.png",
+  "resolution": [1920, 1080],
+  "grounding_route": "depth_pointcloud",
+  "supported_routes": [
+    "gemini_polygon",
+    "gemini_sam",
+    "grounded_sam",
+    "depth_pointcloud"
+  ],
+  "perspective": "一点透视走廊（平视微俯，两侧立柱对称收窄）",
+  "walkable_polygon": [
+    [680, 745],
+    [1240, 745],
+    [1640, 1075],
+    [280, 1075]
+  ],
+  "obstacle_polygons": [
+    {
+      "id": "obs_lamp_left",
+      "label": "左侧落地灯",
+      "polygon": [[320, 950], [430, 950], [430, 1050], [320, 1050]]
+    }
+  ],
+  "perspective_scale_curve": {
+    "enabled": true,
+    "y_far": 745,
+    "scale_far": 0.56,
+    "y_near": 1075,
+    "scale_near": 1.0,
+    "source": "auto_from_depth_z_ratio"
+  },
+  "default_spawn_xy": [960, 940],
+  "paths": [
+    {
+      "path_id": "to_door_center",
+      "description": "角色沿走廊跑至正对终点门中心才停留",
+      "waypoints": [[480, 1020], [820, 860], [960, 760]],
+      "terminal_stop_xy": [960, 760],
+      "terminal_target_desc": "正对终点大门中心位置"
+    }
+  ],
+  "interaction_sockets": [
+    {
+      "socket_id": "pedestal_slot",
+      "socket_xy": [1280, 620],
+      "approach_stand_xy": [1140, 860],
+      "z_behind": 8,
+      "z_char": 10,
+      "z_front": 15,
+      "notes": "角色走到 approach_stand_xy 后伸手将物品放上座台 socket_xy（禁止隔空传送）"
+    },
+    {
+      "socket_id": "pile_zone",
+      "socket_xy": [960, 920],
+      "approach_stand_xy": [960, 940],
+      "z_behind": 8,
+      "z_char": 10,
+      "z_front": 18,
+      "notes": "可堆叠物遮挡区：后堆压在 z_behind，前堆压在 z_front 遮住角色下半身，推开时独立块触发 ballistic_yeet"
+    }
+  ],
+  "seat_anchors": [
+    {
+      "seat_id": "lounge_chair",
+      "seat_xy": [1120, 790],
+      "facing": "left_30deg",
+      "recommended_char_scale": 0.88,
+      "notes": "椅面水平，角色坐姿臀部与大腿下沿锚点须对齐至 [1120, 790] ±25px"
+    }
+  ],
+  "depth_meta": {
+    "depth_map_path": "assets/bg/bg_night_hall_depth.png",
+    "plane_normal": [0.0, 0.96, 0.28],
+    "inlier_ratio": 0.84
+  },
+  "human_review_gate_3_approved": true
+}

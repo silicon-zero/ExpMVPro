@@ -1,0 +1,51 @@
+{
+  "project_meta": {
+    "title": "Song / Character MV Title",
+    "bpm": 128,
+    "fps_render": 30,
+    "fps_character_poses": 12,
+    "visual_lead_in_ms": 40,
+    "prompt_language": "zh-CN",
+    "style_separation_zh": {
+      "background": "柔和厚涂质感、空气透视光影、无粗黑描边、正平视可站立地面",
+      "foreground_character": "4至6px统一深色粗描边、干净赛璐璐平涂、手握接触道具直接画入角色"
+    }
+  },
+  "human_review_gates": {
+    "gate_1_director_and_continuity": true,
+    "gate_2_chinese_image_manifest": true,
+    "gate_3_background_spatial_anchors": true
+  },
+  "character_bible": {
+    "protagonist_id": "char_main",
+    "persona_filter": "角色如何以自身人设、时代感与习惯动作去演绎歌词潜台词",
+    "signature_prop": {
+      "name": "标志性随身道具（手握状态与角色合并出图，脱离飞出才拆层）",
+      "grammar": {
+        "intro_pose": "开场3秒定调姿势",
+        "rest_or_sleep": "安静/打盹时的随身状态",
+        "shock_or_deadpan": "震惊/吐槽时的收拢冻结状态",
+        "confident_acting": "自信/挑逗时的展开挥舞状态",
+        "action_or_magic": "作为指挥棒或蓄力道具的动作状态",
+        "exhaustion": "过载疲惫时的动作状态",
+        "climax_callback": "高潮全员呼应状态"
+      }
+    }
+  },
+  "anchor_location": {
+    "name": "主舞台（至少复用3次并随剧情变装）",
+    "reappearance_states": []
+  },
+  "mascot_easter_egg": {
+    "name": "无台词串场吉祥物",
+    "appearances": []
+  },
+  "cast_callback_list": [],
+  "storyboard_gates": {
+    "max_literal_ratio": 0.30,
+    "min_subtext_persona_ratio": 0.40,
+    "min_kinetic_bridge_ratio": 0.30,
+    "max_consecutive_static_shots": 2,
+    "require_unique_asset_per_action": true
+  }
+}

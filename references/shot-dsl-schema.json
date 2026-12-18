@@ -1,0 +1,77 @@
+{
+  "$comment": "ExpMVPro v3.0 声明式分镜 DSL：以 pose_cut 三态结果硬切（起势→结束命中→造成后果）替代过程滑行",
+  "shot_id": "shot_03_arrival_demo",
+  "scene_id": "bg_night_hall",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration_sec": 2.4,
+  "allow_static": false,
+  "beats_sec": [0.45, 1.15, 1.85],
+  "audit_times_sec": [0.10, 0.50, 1.25, 2.00],
+  "virtual_camera": {
+    "zoom_from": 1.00,
+    "zoom_to": 1.06,
+    "pan_from_xy": [0, 0],
+    "pan_to_xy": [0, -8],
+    "easing": "linear"
+  },
+  "layers": [
+    {
+      "id": "L0_bg_hall",
+      "role": "background",
+      "asset": "assets/bg/bg_night_hall.png",
+      "z": 0,
+      "pos": [960, 540],
+      "anchor": [0.5, 0.5],
+      "tracks": []
+    },
+    {
+      "id": "L1_char_main",
+      "role": "character",
+      "physical_state": "grounded",
+      "spatial_binding": {
+        "mode": "walkable_2d",
+        "path_id": "to_door_center",
+        "seat_id": null
+      },
+      "asset_frames": [
+        "assets/chars/s1_dash_start.png",
+        "assets/chars/s2_gate_brake_impact.png",
+        "assets/chars/s3_gate_pause_consequence.png"
+      ],
+      "z": 10,
+      "pos": [420, 1020],
+      "scale": [0.95, 0.95],
+      "anchor": [0.5, 1.0],
+      "tracks": [
+        {
+          "op": "pose_cut",
+          "at_sec": 0.41,
+          "frame_idx": 1,
+          "pos": [960, 760],
+          "scale": [0.58, 0.58],
+          "rot_deg": -3.0,
+          "squash_spring": { "scale_x": 1.14, "scale_y": 0.86, "stiffness": 300.0, "damping": 13.0 }
+        },
+        {
+          "op": "pose_cut",
+          "at_sec": 1.11,
+          "frame_idx": 2,
+          "pos": [960, 760],
+          "scale": [0.58, 0.58],
+          "rot_deg": 0.0
+        }
+      ]
+    }
+  ],
+  "global_tracks": [
+    { "op": "impact_flash", "at_sec": 0.41, "duration_frames": 1, "opacity": 0.22 },
+    { "op": "particles", "style": "dust", "count": 10, "seed": 7, "color_bgr": [230, 230, 235] }
+  ],
+  "assertions": [
+    { "layer": "L1_char_main", "check": "frame_eq", "at_sec": 0.10, "value": 0 },
+    { "layer": "L1_char_main", "check": "frame_eq", "at_sec": 0.50, "value": 1 },
+    { "layer": "L1_char_main", "check": "frame_eq", "at_sec": 1.25, "value": 2 }
+  ]
+}

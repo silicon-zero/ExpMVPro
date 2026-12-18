@@ -1,0 +1,52 @@
+{
+  "$comment": "ExpMVPro v2.0 全片生图清单与纯中文提示词总表（过人工审核门禁②后锁定）",
+  "project_title": "示例歌曲MV",
+  "prompt_language_policy": "chinese_only",
+  "no_action_reuse_policy": true,
+  "global_style_prefix_zh": {
+    "background": "日系二次元动画背景，柔和厚涂质感，光影通透，无粗黑描边，正平视构图，画面底部保留三分之一平坦可站立地面，画面中无任何人物",
+    "character": "亚洲日系二次元赛璐璐平涂风格，4至6像素统一深色粗描边，纯白或纯绿幕背景，全身完整入画不裁切脚底"
+  },
+  "assets": [
+    {
+      "asset_id": "bg_street_day",
+      "type": "background",
+      "scene_id": "bg_street_day",
+      "prompt_zh": "日系二次元动画背景，柔和厚涂质感，光影通透，无粗黑描边，正平视构图，街角白天，画面底部保留三分之一平坦人行道地面，路边有一张水平放置的木质长椅，画面中无任何人物",
+      "output_path": "assets/bg/bg_street_day.png"
+    },
+    {
+      "asset_id": "char_wave_smile",
+      "type": "character_keyframe",
+      "shot_id": "shot_01",
+      "action_name": "抬手挥动微笑",
+      "physical_state": "grounded",
+      "prop_contact_mode": "merged_in_char",
+      "inherit_scene_perspective": "bg_street_day",
+      "prompt_zh": "亚洲日系二次元赛璐璐平涂风格，4至6像素统一深色粗描边，纯白背景，正平视全身站姿，原创角色右手抬起向斜上方挥手、左眼俏皮眨眼微笑，双脚踩在同一水平线上，全身完整入画",
+      "output_path": "assets/chars/char_wave_smile.png"
+    },
+    {
+      "asset_id": "char_crouch_charge",
+      "type": "character_keyframe",
+      "shot_id": "shot_02",
+      "action_name": "双手握拳屈膝下蹲蓄力",
+      "physical_state": "grounded",
+      "prop_contact_mode": "merged_in_char",
+      "inherit_scene_perspective": "bg_street_day",
+      "prompt_zh": "亚洲日系二次元赛璐璐平涂风格，4至6像素统一深色粗描边，纯白背景，正平视全身，原创角色双手握拳、双腿大幅屈膝下蹲蓄力准备起跳，重心下沉，双脚踩在同一水平线上，全身完整入画",
+      "output_path": "assets/chars/char_crouch_charge.png"
+    },
+    {
+      "asset_id": "prop_flying_paper",
+      "type": "detached_prop",
+      "shot_id": "shot_03",
+      "action_name": "脱离飞出的纸片",
+      "physical_state": "airborne",
+      "prop_contact_mode": "detached_rgba",
+      "prompt_zh": "日系二次元道具图标，4像素深色粗描边，纯白背景，一张飞舞的白色便签纸片，轻微卷曲动感",
+      "output_path": "assets/props/prop_flying_paper.png"
+    }
+  ],
+  "human_review_gate_2_approved": true
+}
